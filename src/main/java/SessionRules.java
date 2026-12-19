@@ -1,7 +1,7 @@
 import java.time.LocalDateTime;
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
-
 /**
  * A5 Session Rules. Every method is an empty stub.
  * Do not write code here until a failing test asks for it (red, green, refactor).
@@ -20,9 +20,19 @@ public class SessionRules {
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
-    public void checkNotice(LocalDateTime now, LocalDateTime start) {
-        // stub
+
+public void checkNotice(LocalDateTime now, LocalDateTime start) {
+
+    Duration notice = Duration.between(now, start);
+
+    if (notice.compareTo(Duration.ofHours(2)) < 0) {
+        throw new RuleViolationException(
+            "TOO_LATE",
+            "Session must be scheduled at least 2 hours in advance."
+        );
     }
+}
+
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
     public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
